@@ -1,0 +1,50 @@
+{
+  "tag_name": "v2.3.0",
+  "assets": [
+    {
+      "name": "manifest.json",
+      "size": 1315,
+      "digest": "sha256:0e40788849c58688812ff432230280e50fb1f98f6d10a71ab8538901a11ba91e"
+    },
+    {
+      "name": "PocketPort-linux-x64.tar.gz",
+      "size": 58320223,
+      "digest": "sha256:ea8806420d1cf2fa5a12ef688613e3cc4623452dfceafcc7e93fb4daefb39025"
+    },
+    {
+      "name": "PocketPort-mac-arm64.tar.gz",
+      "size": 57293311,
+      "digest": "sha256:b78ac74c0e2e11e0233242313df7cdf4807daa773759d7f9f708a9ae905a0f03"
+    },
+    {
+      "name": "PocketPort-mac-x64.tar.gz",
+      "size": 60578963,
+      "digest": "sha256:5a492395ee977eb2c8e84fa462105895eea9b6e181b5f0445208556a44ee7d34"
+    },
+    {
+      "name": "PocketPort-Setup.msi",
+      "size": 80461824,
+      "digest": "sha256:e90e7ee07217a2d6e532c40abf4927bb8195703656e9b48df5440f832e36aef7"
+    },
+    {
+      "name": "PocketPort.exe",
+      "size": 80216410,
+      "digest": "sha256:1cb3d4db076bb63678a8dc5f0afc9595d05866e6047456fcc1879a00cf49b3b8"
+    },
+    {
+      "name": "PocketRelay.ipa",
+      "size": 1743352,
+      "digest": "sha256:7feb15e76efdf594291cc5a2dd6f5401806267e2485606b0e6b8c90c938a9187"
+    },
+    {
+      "name": "PocketTap.ipa",
+      "size": 18870,
+      "digest": "sha256:668324a9824517e8451ae47cda01208254754f85d8738dd375e65c9d4fa7a7c1"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 698,
+      "digest": "sha256:9e964af025e0c371c632b56a69bdf47197027d1f25abc4259e1bd7d767727fab"
+    }
+  ]
+}
