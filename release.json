@@ -3,8 +3,8 @@
   "assets": [
     {
       "name": "manifest.json",
-      "size": 1315,
-      "digest": "sha256:0e40788849c58688812ff432230280e50fb1f98f6d10a71ab8538901a11ba91e"
+      "size": 1479,
+      "digest": "sha256:25180c1831e4600410f44ae04d91a852c679c7c03565984bf56fb3af1fd30a04"
     },
     {
       "name": "PocketPort-linux-x64.tar.gz",
@@ -20,6 +20,11 @@
       "name": "PocketPort-mac-x64.tar.gz",
       "size": 60578963,
       "digest": "sha256:5a492395ee977eb2c8e84fa462105895eea9b6e181b5f0445208556a44ee7d34"
+    },
+    {
+      "name": "PocketPort-Setup.exe",
+      "size": 80476160,
+      "digest": "sha256:5c82bcf8aa5d840045450773045082d7cfb94814884ca193c07ac1100463d0a6"
     },
     {
       "name": "PocketPort-Setup.msi",
@@ -43,8 +48,8 @@
     },
     {
       "name": "SHA256SUMS.txt",
-      "size": 698,
-      "digest": "sha256:9e964af025e0c371c632b56a69bdf47197027d1f25abc4259e1bd7d767727fab"
+      "size": 786,
+      "digest": "sha256:64a47f6782a4e161f1cd5f185d34bc9e5c1285958475183304560abbe2fd60da"
     }
   ]
 }

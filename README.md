@@ -10,6 +10,6 @@ The optional browser USB check opens and releases a device you select. It never 
 
 This repository hosts the static website and publishes application binaries through GitHub Releases. The desktop and iPhone source code is private. Never submit passwords, Apple Account details, signing files, USB pairing records or device identifiers to this repository.
 
-To preview the site, serve this directory on localhost using a static HTTP server. No build step is needed. The page reads the latest public release from GitHub. If the API is unavailable it checks `release.json` for the same `tag_name` and `assets` fields. Only recognized filenames are linked.
+To preview the site, serve this directory on localhost using a static HTTP server. No build step is needed. The page starts with the published release catalog in `release.json`. It can fall back to GitHub's latest-release API. Windows x64 users get PocketPort-Setup.exe by default. The portable app and MSI are under All downloads. Only recognized filenames are linked.
 
 The included typefaces are [Pixelify Sans](assets/Pixelify-LICENSE.txt) and [Nunito](assets/Nunito-LICENSE.txt). PocketPort is an independent project and is unaffiliated with Apple.

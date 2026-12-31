@@ -6,8 +6,9 @@ const owner = 'whimsyman/pocketport-web';
 const releases = 'https://github.com/' + owner + '/releases';
 const latest = 'https://api.github.com/repos/' + owner + '/releases/latest';
 const packages = [
-  { id:'win', icon:'windows', label:'Windows', detail:'x64 installer', file:'PocketPort-Setup.msi' },
+  { id:'win', icon:'windows', label:'Windows', detail:'x64 setup · EXE', file:'PocketPort-Setup.exe' },
   { id:'exe', icon:'windows', label:'Windows', detail:'x64 portable', file:'PocketPort.exe' },
+  { id:'msi', icon:'windows', label:'Windows', detail:'x64 installer · MSI', file:'PocketPort-Setup.msi' },
   { id:'arm', icon:'mac', label:'macOS', detail:'Apple silicon', file:'PocketPort-mac-arm64.tar.gz' },
   { id:'intel', icon:'mac', label:'macOS', detail:'Intel', file:'PocketPort-mac-x64.tar.gz' },
   { id:'linux', icon:'linux', label:'Linux', detail:'x64', file:'PocketPort-linux-x64.tar.gz' },
@@ -16,7 +17,7 @@ const packages = [
 
 const instructions = {
   windows:[
-    ['Open PocketPort', 'Run the Windows installer or open the portable EXE. Windows may show an unknown publisher. Only run a build you trust.'],
+    ['Install PocketPort', 'Run PocketPort-Setup.exe and choose Install. Open PocketPort from Start. Windows may show an unknown publisher. Only run a build you trust.'],
     ['Connect your iPhone', 'Install Apple Devices for USB support if needed. Unlock the phone, plug it in with a data cable and tap Trust if you recognize the computer.'],
     ['Sign and install', 'Open an IPA or try Create app → Build IPA. Choose Auto sign, review the sign-in details and select your team. Choose Sign this IPA, then Install on iPhone.']
   ],
@@ -99,14 +100,15 @@ async function recommend(os) {
   try {
     hints = await navigator.userAgentData?.getHighEntropyValues(['architecture','bitness','wow64']);
   } catch { /* Browsers may withhold architecture. Let the visitor choose. */ }
-  const arch = hints?.architecture || '';
+  const arch = (hints?.architecture || '').toLowerCase();
   if (os === 'mac') {
     // "Intel Mac" in Safari's user agent can also mean Apple silicon.
-    if (arch === 'arm' || /arm64/.test(navigator.platform)) return 'arm';
-    if (arch === 'x86') return 'intel';
+    if (arch.startsWith('arm') || /arm64|aarch64/i.test(navigator.platform)) return 'arm';
+    if (arch.startsWith('x86')) return 'intel';
     return '';
   }
-  if (arch === 'arm' || /aarch64|arm64|armv\d/i.test(navigator.userAgent)) return '';
+  if ((arch && !/^(x86|amd64)/.test(arch)) || /aarch64|arm64|armv\d|riscv|ppc64/i.test(navigator.platform+' '+navigator.userAgent)) return '';
+  if (!hints?.bitness && /i[3-6]86|Windows NT [\d.]+; x86\b/i.test(navigator.platform+' '+navigator.userAgent) && !/WOW64/i.test(navigator.userAgent)) return '';
   if (hints?.bitness === '32' && !hints?.wow64) return '';
   if (!hints?.bitness && !/x86_64|x64|amd64|Win64|WOW64/i.test(navigator.platform + navigator.userAgent)) return '';
   return os === 'windows' ? 'win' : 'linux';
@@ -149,7 +151,8 @@ function renderDownloads(release, preferred) {
     // Only allow known public artifacts. Never navigate to a URL supplied in metadata.
     return asset && {...build, size:formatSize(asset.size), url:releases + '/latest/download/' + build.file};
   }).filter(Boolean);
-  const chosen = available.find(build => build.id === preferred);
+  const chosen = available.find(build => build.id === preferred) ||
+    (preferred === 'win' ? available.find(build => build.id === 'msi') : undefined);
   const list = $('#builds');
   const info = $('#release-info');
   const note = $('#build-note');
@@ -222,7 +225,9 @@ async function refresh() {
   $('#main-download').setAttribute('aria-haspopup','dialog');
   $('#release-info').textContent = 'Checking published builds…';
   $('#builds').replaceChildren();
-  const data = metadata(latest).catch(() => metadata('release.json')).catch(() => null);
+  // Read the published site catalog first. It also works when the browser
+  // blocks requests to api.github.com or the shared API quota has run out.
+  const data = metadata('release.json?v=230b').catch(() => metadata(latest)).catch(() => null);
   const [release, preferred] = await Promise.all([data, recommend(os)]);
   renderDownloads(release, preferred);
 }
