@@ -143,6 +143,7 @@ function icon(id) {
 }
 
 function renderDownloads(release, preferred) {
+  $('#starter').hidden = !release?.assets.some(item => item?.name === 'PocketTap.ipa' && (!item.state || item.state === 'uploaded'));
   const available = packages.map(build => {
     const asset = release?.assets.find(asset => asset?.name === build.file && (!asset.state || asset.state === 'uploaded'));
     // Only allow known public artifacts. Never navigate to a URL supplied in metadata.

@@ -102,6 +102,11 @@
         <button data-platform="windows">Windows</button><button data-platform="mac">macOS</button><button data-platform="linux">Linux</button><button data-platform="iphone">iPhone</button>
       </div>
       <ol class="steps" id="steps"></ol>
+      <details id="starter" hidden>
+        <summary>Can I try a small test app?</summary>
+        <p>Download <a href="https://github.com/whimsyman/pocketport-web/releases/latest/download/PocketTap.ipa">PocketTap.ipa</a> on your computer. Open it in PocketPort and choose Auto sign. Approve the install, then open PocketTap on your iPhone and tap the counter twice. It should show 2.</p>
+        <p>For automatic renewal, opt in before you install. On Windows, choose Create app → Save starter HTML to edit your own copy.</p>
+      </details>
       <details>
         <summary>How do I keep apps working?</summary>
         <p>Apple’s free Personal Team profiles last seven days. Enable auto-renewal when installing. Keep the original IPA in place and PocketPort running and signed in. Connect your phone over USB or paired Wi-Fi during the final 48 hours so PocketPort can request a fresh profile.</p>
@@ -110,7 +115,7 @@
       </details>
       <details>
         <summary>How do I make room for another app?</summary>
-        <p>Free teams can install up to three apps per iPhone. Back up important data before uninstalling an app to free a slot. Uninstalling deletes the app’s local data.</p>
+        <p>Free teams can install up to three apps per iPhone. In Library, open Manage apps on Windows or Development apps on Mac and Linux. Back up important data before choosing Uninstall to free a slot. This deletes the app’s local data.</p>
         <p>Apple counts registered App IDs separately. For deletion requests, choose Library → Manage apps → Apple App IDs on Windows or Account → Registered App IDs on Mac and Linux. Deletion invalidates associated profiles. Apple can decline or count the ID until it expires. <a target="_blank" rel="noopener" href="https://developer.apple.com/help/account/basics/about-your-developer-account/">Apple’s limits ↗</a></p>
       </details>
       <details>
@@ -148,6 +153,8 @@
       <p>The download recommendation runs in your browser. GitHub hosts the site, release information and downloads. USB checks run only when you choose a device. This site never asks for your Apple password, copies your IPA or uploads device details.</p>
       <h3>In the desktop app</h3>
       <p>Signing happens on your computer. Automatic signing uses Apple’s services and the unofficial <a href="https://github.com/nab138/isideload" target="_blank" rel="noopener">isideload library</a>. The separate service ani.iloader.app processes authentication metadata. Sign in only if you trust this workflow.</p>
+      <p>PocketPort keeps your signing identity encrypted on this computer. It does not save your Apple password or verification codes. Anyone who can run software under your desktop account may be able to access local data.</p>
+      <p>When you link Pocket Relay, the computer shares approved app names, versions, expiry dates and request identifiers with that iPhone. The desktop signs and installs the apps.</p>
       <p class="note">PocketPort is an independent project. It is unaffiliated with Apple.</p>
       <div class="actions">
         <a class="text" href="https://github.com/whimsyman/pocketport-web" target="_blank" rel="noopener">Website source <span aria-hidden="true">↗</span></a>
